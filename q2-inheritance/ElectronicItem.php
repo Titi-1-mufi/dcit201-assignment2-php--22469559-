@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+//Nantogmah Mufida Maltiti
+//22469559
+//q2 inheritance
+require_once 'Product.php';
+
+class ElectronicItem extends Product
+{
+    public function __construct(
+        string $name,
+        float $price,
+        string $sku,
+        protected int $warrantyMonths
+    ) {
+        parent::__construct($name, $price, $sku);
+    }
+
+    public function getSummary(): string
+    {
+        return parent::getSummary()
+            . " | Warranty: "
+            . $this->warrantyMonths . " months";
+    }
+}
